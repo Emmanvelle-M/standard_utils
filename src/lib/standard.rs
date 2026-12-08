@@ -46,19 +46,56 @@ pub fn get_stdin_to_u16_method(get: &mut String) -> u16 {
 pub fn get_stdin_to_u32_method(get: &mut String) -> u32 {
   io::stdin().read_line(&mut *get).expect("failed to readline");
   get.trim().parse::<u32>().expect("unkown")
-  }
+  }  
 
 pub fn get_stdin_to_u64_method(get: &mut String) -> u64 {
   io::stdin().read_line(&mut *get).expect("failed to readline");
   get.trim().parse::<u64>().expect("unkown")
   }
 
-/* Experimental implementation Unknown limits :)
+/*
 pub fn get_stdin_to_u128_method(get: &mut String) -> u128 {
   io::stdin().read_line(&mut *get).expect("failed to readline");
   get.trim().parse::<u128>().expect("unkown")
   }
 */
+
+pub fn get_stdin_to_u8_method_in(wait_string: &mut &str, get: &mut String) -> u8 {
+    print!("{}", wait_string);
+    stdout().flush().unwrap();
+  io::stdin().read_line(&mut *get).expect("failed to readline");
+  get.trim().parse::<u8>().expect("unkown")
+  }
+
+pub fn get_stdin_to_u16_method_in(wait_string: &mut &str, get: &mut String) -> u16 {
+    print!("{}", wait_string);
+    stdout().flush().unwrap();
+  io::stdin().read_line(&mut *get).expect("failed to readline");
+  get.trim().parse::<u16>().expect("unkown")
+  }
+
+pub fn get_stdin_to_u32_method_in(wait_string: &mut &str, get: &mut String) -> u32 {
+    print!("{}", wait_string);
+    stdout().flush().unwrap();
+  io::stdin().read_line(&mut *get).expect("failed to readline");
+  get.trim().parse::<u32>().expect("unkown")
+  }
+
+pub fn get_stdin_to_u64_method_in(wait_string: &mut &str, get: &mut String) -> u64 {
+    print!("{}", wait_string);
+    stdout().flush().unwrap();
+  io::stdin().read_line(&mut *get).expect("failed to readline");
+  get.trim().parse::<u64>().expect("unkown")
+  }  
+
+/*
+pub fn get_stdin_to_u128_method_in(wait_string: &mut &str, get: &mut String) -> u128 {
+    print!("{}", wait_string);
+    stdout().flush().unwrap();
+  io::stdin().read_line(&mut *get).expect("failed to readline");
+  get.trim().parse::<u128>().expect("unkown")
+  }
+  */
 
   pub fn str_to_i8(var: &mut String) -> i8 {
     var.trim().parse::<i8>().expect("unkown") 
